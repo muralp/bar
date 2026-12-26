@@ -9,7 +9,7 @@
 
   <meta name="theme-color" content="#0F1115" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="Ev Barı" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230F1115'/%3E%3Cpath d='M45 50h90L90 100v40m-25 0h50' stroke='%23F59E0B' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
 
@@ -44,14 +44,20 @@
       overscroll-behavior-y: none;
       min-height: 100dvh;
     }
-    header.safe-header {
+header.safe-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 40;
-  padding-top: max(14px, env(safe-area-inset-top));
-  background-color: #0F1115; /* blur yerine net koyu arka plan */
+  padding-top: 12px;
+  background-color: #0F1115 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+main {
+  padding-top: 76px !important;
+}
 }
 main {
   padding-top: calc(max(14px, env(safe-area-inset-top)) + 68px) !important;
