@@ -44,7 +44,23 @@
       overscroll-behavior-y: none;
       min-height: 100dvh;
     }
-    header.safe-header { padding-top: max(12px, env(safe-area-inset-top)); }
+    header.safe-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding-top: max(14px, env(safe-area-inset-top));
+  background-color: #0F1115; /* blur yerine net koyu arka plan */
+}
+main {
+  padding-top: calc(max(14px, env(safe-area-inset-top)) + 68px) !important;
+}
+#menuFiltersBar {
+  padding-left: 2px;
+  padding-right: 2px;
+  scroll-padding-left: 16px;
+}
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem); }
@@ -72,8 +88,8 @@
 <body class="flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
 
   <!-- ÜST BAŞLIK (HEADER) -->
-  <header class="safe-header sticky top-0 z-30 bg-obsidian/92 backdrop-blur-md border-b border-white/10 px-4 pb-3">
-    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
+<header class="safe-header border-b border-white/10 px-4 pb-3">
+  <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-lg shadow-amber-900/30">
           <svg class="w-5 h-5 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
