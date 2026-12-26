@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="tr" class="dark">
 <head>
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" type="image/png" href="icon.png">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Ev Barı & Miksolog</title>
 
-  <!-- PWA & Mobil Ana Ekran Meta Etiketleri -->
   <meta name="theme-color" content="#0F1115" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ev Barı" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230F1115'/%3E%3Cpath d='M45 50h90L90 100v40m-25 0h50' stroke='%23F59E0B' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -38,41 +36,52 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    body {
+    html, body {
       background-color: #0F1115;
       color: #F3F4F6;
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
+      min-height: 100dvh;
     }
-    /* Kaydırma çubuğu gizleme (yatay filtreler için) */
+    header.safe-header { padding-top: max(12px, env(safe-area-inset-top)); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    /* Alt güvenli alan desteği */
-    .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5rem); }
+    .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem); }
     .bottom-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
-    /* Animasyonlar */
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
+
+    .badge-tam, .badge-var, .badge-dolu {
+      background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .badge-yarim {
+      background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .badge-ceyrek, .badge-az {
+      background: rgba(249, 115, 22, 0.16); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.35);
+    }
+    .badge-yok, .badge-bitti {
+      background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35);
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+<body class="flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
 
   <!-- ÜST BAŞLIK (HEADER) -->
-  <header class="sticky top-0 z-30 bg-obsidian/90 backdrop-blur-md border-b border-white/10 px-4 py-3">
+  <header class="safe-header sticky top-0 z-30 bg-obsidian/92 backdrop-blur-md border-b border-white/10 px-4 pb-3">
     <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-lg shadow-amber-900/30">
-          <!-- Kokteyl Kadehi SVG -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-lg shadow-amber-900/30">
           <svg class="w-5 h-5 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 22h8"/><path d="M12 11v11"/><path d="m19 3-7 8-7-8Z"/>
           </svg>
         </div>
-        <div>
-          <h1 class="text-base font-bold tracking-tight text-white leading-tight">Ev Barı & Miksolog</h1>
+        <div class="min-w-0">
+          <h1 class="text-base font-bold tracking-tight text-white leading-tight truncate">Ev Barı & Miksolog</h1>
           <div class="flex items-center gap-1.5 text-[11px] text-gray-400">
             <span id="syncIndicator" class="w-2 h-2 rounded-full bg-emerald-500"></span>
             <span id="syncStatusText">Hazır</span>
@@ -80,90 +89,77 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <!-- Senkronize Et Butonu -->
-        <button onclick="syncWithBackend(true)" title="Veritabanını Yenile" class="p-2.5 rounded-xl bg-charcoal border border-white/10 text-gray-300 hover:text-amber-400 active:scale-95 transition">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="modeToggleBtn" onclick="toggleViewMode()" class="px-2.5 py-2 rounded-xl text-xs font-semibold border transition active:scale-95 bg-charcoal border-white/10 text-amber-300">
+          Barmen
+        </button>
+        <button onclick="syncWithBackend(true)" title="Veritabanını Yenile" class="p-2 rounded-xl bg-charcoal border border-white/10 text-gray-300 hover:text-amber-400 active:scale-95 transition">
           <svg id="refreshIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
           </svg>
         </button>
-
-        <!-- Misafir / Yönetici Kilidi -->
-        <button id="adminToggleBtn" onclick="handleAdminToggle()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition active:scale-95 bg-charcoal border-white/10 text-gray-300">
-          <svg id="lockIcon" class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button id="adminToggleBtn" onclick="handleAdminToggle()" title="Yönetici Kilidi" class="bartender-only hidden p-2 rounded-xl text-xs font-semibold border transition active:scale-95 bg-charcoal border-white/10 text-gray-300">
+          <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
           </svg>
-          <span id="adminBadgeText">Misafir</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- ANA İÇERİK ALANI -->
   <main class="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 pb-safe">
 
-    <!-- SEKME 1: BAR MENÜSÜ (HAZIR KOKTEYLLER) -->
+    <!-- SEKME 1: BAR MENÜSÜ -->
     <section id="tab-menu" class="space-y-4 animate-fade-in">
-      <!-- Misafir / Durum Özeti Kartı -->
       <div class="rounded-2xl bg-gradient-to-r from-charcoal to-slatebar border border-white/10 p-4 flex items-center justify-between gap-3">
         <div>
-          <p class="text-xs font-medium uppercase tracking-wider text-amber-400">Şu An Servis Edilebilir</p>
+          <p id="menuSubtitleLabel" class="text-[11px] font-medium uppercase tracking-wider text-amber-400">Menüde Şu An</p>
           <h2 class="text-lg font-bold text-white mt-0.5"><span id="readyCountTitle">0</span> Kokteyl Hazır</h2>
-          <p class="text-xs text-gray-400 mt-0.5">Evdeki mevcut stoklara göre otomatik filtrelendi.</p>
+          <p id="menuSubtitleDesc" class="text-xs text-gray-400 mt-0.5">Beğendiğin kokteyle dokun, içindekileri gör.</p>
         </div>
-        <div class="text-right shrink-0">
-          <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">
-            Canlı Menü
-          </span>
-        </div>
+        <span id="modeBadgePill" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30 shrink-0">
+          Misafir
+        </span>
       </div>
 
-      <!-- Arama ve Ana İçki Filtreleri -->
-      <div class="space-y-2.5">
-        <div class="relative">
-          <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="menuSearchInput" type="text" oninput="renderAll()" placeholder="Kokteyl adı, tat profili veya malzeme ara..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-charcoal border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-500/60" />
-        </div>
-        <div id="menuSpiritFilters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-          <!-- JS ile doldurulur -->
-        </div>
+      <div class="bartender-only hidden relative">
+        <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="menuSearchInput" type="text" oninput="renderAll()" placeholder="Kokteyl adı, tat profili veya malzeme ara..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-charcoal border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-500/60" />
       </div>
 
-      <!-- Hazır Kokteyl Kartları -->
-      <div id="readyCocktailsList" class="grid grid-cols-1 gap-3"></div>
+      <div id="menuFiltersBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="readyCocktailsList" class="grid grid-cols-2 gap-3"></div>
     </section>
 
-    <!-- SEKME 2: TÜM TARİFLER & EKSİK ANALİZİ -->
+    <!-- SEKME 2: TÜM TARİFLER -->
     <section id="tab-recipes" class="hidden space-y-4 animate-fade-in">
-      <!-- Akıllı Eksik Analizi (Unlock Analyzer) -->
       <div id="unlockAnalyzerCard" class="rounded-2xl bg-charcoal border border-amber-500/25 p-4 space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
-            Akıllı Kilit Açıcı (Eksik Analizi)
-          </span>
-        </div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+          Akıllı Kilit Açıcı (Eksik Analizi)
+        </span>
         <p id="unlockAnalyzerText" class="text-sm text-gray-200 leading-relaxed">Analiz ediliyor...</p>
       </div>
 
-      <!-- Üst Çubuk: Başlık + Yeni Tarif Butonu (Admin) -->
+      <div class="relative">
+        <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="allSearchInput" type="text" oninput="renderAllRecipesTab()" placeholder="Tüm arşivde ara..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-charcoal border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-500/60" />
+      </div>
+
       <div class="flex items-center justify-between">
         <div>
           <h2 class="text-base font-bold text-white">Tüm Reçete Arşivi</h2>
           <p class="text-xs text-gray-400">Eksik malzemeleri ve tam eşleşmeleri gör</p>
         </div>
-        <button onclick="openAddRecipeModal()" class="admin-only hidden flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold shadow-lg shadow-amber-900/30 active:scale-95 transition">
-          <span>+ Yeni Tarif</span>
+        <button onclick="openAddRecipeModal()" class="admin-only hidden px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold active:scale-95 transition">
+          + Yeni Tarif
         </button>
       </div>
 
-      <!-- Tüm Tarifler Listesi -->
       <div id="allCocktailsList" class="grid grid-cols-1 gap-3"></div>
     </section>
 
-    <!-- SEKME 3: ENVANTER & ALIŞVERİŞ LİSTESİ -->
+    <!-- SEKME 3: ENVANTER -->
     <section id="tab-inventory" class="hidden space-y-5 animate-fade-in">
-      <!-- Otomatik Alışveriş Listesi Kartı -->
       <div class="rounded-2xl bg-charcoal border border-white/10 p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
@@ -171,7 +167,7 @@
               <span>Alışveriş & Eksik Listesi</span>
               <span id="shoppingCountBadge" class="px-2 py-0.5 text-xs rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">0</span>
             </h3>
-            <p class="text-xs text-gray-400 mt-0.5">"Azaldı" veya "Bitti" işaretlenen ürünler</p>
+            <p class="text-xs text-gray-400 mt-0.5">"Az Kaldı", "Çeyrek" veya "Yok" işaretlenen ürünler</p>
           </div>
           <button onclick="copyShoppingList()" class="px-3 py-1.5 rounded-xl bg-slatebar hover:bg-white/10 border border-white/10 text-xs font-medium text-amber-400 active:scale-95 transition">
             Listeyi Kopyala
@@ -180,51 +176,43 @@
         <div id="shoppingListContainer" class="flex flex-wrap gap-2"></div>
       </div>
 
-      <!-- Yeni Şişe / Malzeme Ekle (Admin) -->
       <div class="admin-only hidden rounded-2xl bg-charcoal border border-white/10 p-4 space-y-3">
         <h3 class="text-sm font-bold text-white">+ Ev Barına Yeni Malzeme Ekle</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <input id="newItemName" type="text" placeholder="Ürün Adı (Örn: Angostura Bitter)" class="px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-500" />
+          <input id="newItemName" type="text" placeholder="Ürün Adı" class="px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-500" />
           <select id="newItemCategory" class="px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500">
             <option value="Baz İçki">Baz İçki</option>
             <option value="Likör">Likör</option>
             <option value="Şarap">Şarap</option>
-            <option value="Bitter & Şurup">Bitter & Şurup</option>
             <option value="Taze & Sarf">Taze & Sarf</option>
           </select>
-          <input id="newItemNote" type="text" placeholder="Tür / Not (Örn: Aromatik bitter, 200 ml)" class="px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-500" />
+          <input id="newItemNote" type="text" placeholder="Tür / Not" class="px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-500" />
           <button onclick="submitNewInventoryItem()" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold active:scale-95 transition">
             Envantere Kaydet
           </button>
         </div>
       </div>
 
-      <!-- Envanter Kategorileri -->
       <div id="inventoryCategoriesContainer" class="space-y-4"></div>
     </section>
 
-    <!-- SEKME 4: AYARLAR & PWA KURULUMU -->
+    <!-- SEKME 4: AYARLAR -->
     <section id="tab-settings" class="hidden space-y-4 animate-fade-in">
-      <!-- Yönetici Yetkisi Kartı -->
       <div class="rounded-2xl bg-charcoal border border-white/10 p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
             <h3 class="text-sm font-bold text-white">Erişim Modu & Güvenlik</h3>
-            <p class="text-xs text-gray-400 mt-0.5">Misafirler sadece menüyü görür; düzenleme için PIN gerekir.</p>
+            <p class="text-xs text-gray-400 mt-0.5">Stok ve tarif düzenlemek için sunucu doğrulamalı PIN gerekir.</p>
           </div>
-          <span id="settingsRoleBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 text-gray-300">Misafir Modu</span>
+          <span id="settingsRoleBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 text-gray-300">Salt Okunur</span>
         </div>
-        <div class="flex gap-2">
-          <button onclick="handleAdminToggle()" id="settingsAuthBtn" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition">
-            Yönetici Kilidini Aç (PIN Gir)
-          </button>
-        </div>
+        <button onclick="handleAdminToggle()" id="settingsAuthBtn" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition">
+          Yönetici Kilidini Aç (PIN Gir)
+        </button>
       </div>
 
-      <!-- Google Apps Script API Bağlantısı -->
       <div class="rounded-2xl bg-charcoal border border-white/10 p-4 space-y-3">
         <h3 class="text-sm font-bold text-white">Google Sheets API Köprüsü</h3>
-        <p class="text-xs text-gray-400">Veriler otomatik olarak Google Drive'daki E-Tablonla senkronize edilir.</p>
         <input id="apiUrlInput" type="url" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-gray-300 font-mono focus:outline-none focus:border-amber-500" />
         <div class="flex gap-2">
           <button onclick="saveApiUrl()" class="flex-1 py-2 rounded-xl bg-slatebar hover:bg-white/10 border border-white/10 text-xs font-semibold text-white">URL'yi Güncelle</button>
@@ -232,35 +220,22 @@
         </div>
       </div>
 
-      <!-- Veri Yedekleme (JSON Export / Import) -->
       <div class="rounded-2xl bg-charcoal border border-white/10 p-4 space-y-3">
         <h3 class="text-sm font-bold text-white">Çevrimdışı Yedekleme (JSON)</h3>
-        <p class="text-xs text-gray-400">Tarayıcı önbelleği silinse dahi verilerini tek dokunuşla yedekleyip geri yükleyebilirsin.</p>
         <div class="flex gap-2">
-          <button onclick="exportBackupJSON()" class="flex-1 py-2.5 rounded-xl bg-slatebar hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-200">
-            Yedeği İndir (.json)
-          </button>
+          <button onclick="exportBackupJSON()" class="flex-1 py-2.5 rounded-xl bg-slatebar hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-200">Yedeği İndir (.json)</button>
           <label class="flex-1 py-2.5 rounded-xl bg-slatebar hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-200 text-center cursor-pointer">
             Yedek Yükle
             <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
           </label>
         </div>
       </div>
-
-      <!-- Telefona Uygulama Olarak Kurma Rehberi -->
-      <div class="rounded-2xl bg-charcoal border border-white/10 p-4 space-y-3">
-        <h3 class="text-sm font-bold text-amber-400">Telefon Ana Ekranına Ekleme (PWA)</h3>
-        <div class="space-y-2 text-xs text-gray-300 leading-relaxed">
-          <p><strong class="text-white">iPhone (Safari):</strong> Bu sayfayı ücretsiz bir hosting'e (GitHub Pages / Vercel) yükledikten sonra Safari'de açın, alt ortadaki <strong>Paylaş (Share)</strong> simgesine dokunun ve <strong>"Ana Ekrana Ekle" (Add to Home Screen)</strong> seçeneğini seçin.</p>
-          <p><strong class="text-white">Android (Chrome):</strong> Sağ üstteki <strong>Üç Nokta (⋮)</strong> menüsüne dokunun ve <strong>"Ana ekrana ekle" / "Uygulamayı yükle"</strong> seçeneğine basın.</p>
-        </div>
-      </div>
     </section>
 
   </main>
 
-  <!-- ALT NAVİGASYON ÇUBUĞU -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 bg-obsidian/95 backdrop-blur-lg border-t border-white/10 bottom-safe">
+  <!-- ALT NAVİGASYON -->
+  <nav id="bottomNav" class="bartender-only hidden fixed bottom-0 inset-x-0 z-30 bg-obsidian/95 backdrop-blur-lg border-t border-white/10 bottom-safe">
     <div class="max-w-2xl mx-auto grid grid-cols-4 h-16">
       <button onclick="switchTab('menu')" data-tab="menu" class="nav-btn flex flex-col items-center justify-center gap-1 text-amber-400">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 22h8"/><path d="M12 11v11"/><path d="m19 3-7 8-7-8Z"/></svg>
@@ -281,73 +256,98 @@
     </div>
   </nav>
 
-  <!-- MODAL 1: KOKTEYL REÇETE DETAYI & PORSİYON ÇARPANI -->
-  <div id="recipeModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-charcoal border border-white/15 w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto p-5 space-y-4 animate-fade-in">
-      <div class="flex items-start justify-between gap-3">
+  <!-- MODAL 1: KOKTEYL DETAY -->
+  <div id="recipeModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-charcoal border border-white/15 w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto animate-fade-in">
+      <div id="modalImageWrap" class="relative w-full aspect-square max-h-72 bg-obsidian overflow-hidden">
+        <img id="modalImage" src="" alt="" class="w-full h-full object-cover" onerror="this.parentElement.classList.add('hidden')" />
+        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-charcoal to-transparent"></div>
+        <button onclick="closeRecipeModal()" aria-label="Kapat" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/15 text-white flex items-center justify-center text-lg active:scale-95">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4">
         <div>
-          <span id="modalSpiritBadge" class="inline-block px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">Viski</span>
-          <h3 id="modalRecipeTitle" class="text-xl font-bold text-white mt-1.5">Kokteyl Adı</h3>
-          <p id="modalFlavorProfile" class="text-xs text-gray-400 mt-0.5">Tadım Profili</p>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="modalStrengthBadge" class="hidden px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30"></span>
+            <span id="modalTasteBadge" class="hidden px-2.5 py-0.5 rounded-lg text-xs font-medium bg-white/10 text-gray-200 border border-white/10"></span>
+            <span id="modalWakeBadge" class="hidden px-2 py-0.5 rounded-lg text-[10px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Ekran açık</span>
+          </div>
+          <h3 id="modalRecipeTitle" class="text-xl font-bold text-white mt-2"></h3>
+          <p id="modalFlavorProfile" class="text-sm text-gray-300 mt-0.5"></p>
         </div>
-        <button onclick="closeRecipeModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+
+        <div id="bartenderMetaGrid" class="hidden grid grid-cols-3 gap-2">
+          <div class="rounded-xl bg-obsidian border border-white/10 p-2.5 text-center">
+            <p class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold">Bardak</p>
+            <p id="metaGlass" class="text-xs font-semibold text-white mt-0.5 leading-snug"></p>
+          </div>
+          <div class="rounded-xl bg-obsidian border border-white/10 p-2.5 text-center">
+            <p class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold">Buz</p>
+            <p id="metaIce" class="text-xs font-semibold text-white mt-0.5 leading-snug"></p>
+          </div>
+          <div class="rounded-xl bg-obsidian border border-white/10 p-2.5 text-center">
+            <p class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold">Yöntem</p>
+            <p id="metaMethod" class="text-xs font-semibold text-amber-300 mt-0.5 leading-snug"></p>
+          </div>
+        </div>
+
+        <div id="guestIngredientsSection" class="space-y-1.5">
+          <h4 class="text-xs uppercase tracking-wider text-amber-400 font-semibold">İçindekiler</h4>
+          <ul id="guestIngredientsList" class="flex flex-wrap gap-1.5"></ul>
+        </div>
+
+        <button id="guestRevealBtn" onclick="toggleGuestRecipe()" class="hidden w-full py-2.5 rounded-xl bg-obsidian hover:bg-slatebar border border-amber-500/35 text-xs font-semibold text-amber-300 transition">
+          Tarifi Göster (Ölçü & Yapılış)
         </button>
-      </div>
 
-      <!-- Porsiyon Çarpanı (1x, 2x, 3x, 4x) -->
-      <div class="flex items-center justify-between bg-obsidian rounded-2xl p-2.5 border border-white/10">
-        <span class="text-xs font-medium text-gray-300 pl-1">Porsiyon Ölçeği:</span>
-        <div class="flex gap-1.5">
-          <button onclick="setPortionMultiplier(1)" class="portion-btn px-3 py-1 rounded-xl text-xs font-bold bg-amber-600 text-white" data-mult="1">1x</button>
-          <button onclick="setPortionMultiplier(2)" class="portion-btn px-3 py-1 rounded-xl text-xs font-bold bg-charcoal text-gray-300" data-mult="2">2x</button>
-          <button onclick="setPortionMultiplier(3)" class="portion-btn px-3 py-1 rounded-xl text-xs font-bold bg-charcoal text-gray-300" data-mult="3">3x</button>
-          <button onclick="setPortionMultiplier(4)" class="portion-btn px-3 py-1 rounded-xl text-xs font-bold bg-charcoal text-gray-300" data-mult="4">4x</button>
+        <div id="recipeDetailsBlock" class="space-y-4">
+          <div class="flex items-center justify-between bg-obsidian rounded-2xl p-2.5 border border-white/10">
+            <span class="text-xs font-medium text-gray-300 pl-1">Kişi Sayısı:</span>
+            <div class="flex gap-1.5">
+              <button onclick="setPortionMultiplier(1)" class="portion-btn px-3 py-1 rounded-xl text-xs font-bold bg-amber-600 text-white" data-mult="1">1x</button>
+              <button onclick="setPortionMultiplier(2)" class="portion-btn px-3 py-1 rounded-xl text-xs font-bold bg-charcoal text-gray-300" data-mult="2">2x</button>
+              <button onclick="setPortionMultiplier(3)" class="portion-btn px-3 py-1 rounded-xl text-xs font-bold bg-charcoal text-gray-300" data-mult="3">3x</button>
+              <button onclick="setPortionMultiplier(4)" class="portion-btn px-3 py-1 rounded-xl text-xs font-bold bg-charcoal text-gray-300" data-mult="4">4x</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <h4 class="text-xs uppercase tracking-wider text-amber-400 font-semibold">Ölçüler</h4>
+            <div id="modalIngredientsList" class="divide-y divide-white/5 bg-obsidian/80 rounded-xl px-3 border border-white/10"></div>
+          </div>
+
+          <div class="space-y-1.5">
+            <h4 class="text-xs uppercase tracking-wider text-amber-400 font-semibold">Hazırlanışı</h4>
+            <ol id="modalInstructionsList" class="space-y-2 bg-obsidian/80 rounded-xl p-3 border border-white/10"></ol>
+          </div>
+
+          <div class="rounded-xl bg-obsidian/80 border border-white/10 p-3 flex items-start gap-2.5">
+            <span class="text-xs uppercase tracking-wider text-gray-400 font-semibold shrink-0 mt-0.5">Garnitür</span>
+            <p id="modalGarnish" class="text-sm text-gray-100"></p>
+          </div>
+
+          <div id="modalCriticalBox" class="rounded-xl bg-amber-500/10 border border-amber-500/25 p-3">
+            <p class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Not</p>
+            <p id="modalCriticalNote" class="text-xs text-amber-100/90 mt-0.5"></p>
+          </div>
+
+          <div id="bartenderNoteBox" class="hidden rounded-2xl bg-obsidian border border-white/10 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-gray-300">Kişisel Tadım Puanı</span>
+              <div id="modalStarRating" class="flex gap-1 text-lg"></div>
+            </div>
+            <div>
+              <label class="text-[11px] text-gray-400">Kişisel Bar Notum</label>
+              <textarea id="modalPersonalNote" rows="2" placeholder="Not eklemek için Yönetici kilidini açın..." class="w-full mt-1 px-3 py-2 rounded-xl bg-charcoal border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-amber-500"></textarea>
+            </div>
+            <button onclick="saveRecipeNoteChanges()" class="admin-only hidden w-full py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition">
+              Puan ve Notu Kaydet
+            </button>
+          </div>
         </div>
-      </div>
 
-      <!-- Bardak & Buz -->
-      <div class="rounded-xl bg-obsidian/70 border border-white/5 p-3">
-        <p class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Bardak & Buz</p>
-        <p id="modalGlassIce" class="text-sm text-gray-200 mt-0.5"></p>
-      </div>
-
-      <!-- Malzemeler -->
-      <div class="space-y-1.5">
-        <h4 class="text-xs uppercase tracking-wider text-amber-400 font-semibold">Malzemeler</h4>
-        <ul id="modalIngredientsList" class="space-y-1.5 text-sm text-gray-200 bg-obsidian/70 rounded-xl p-3 border border-white/5"></ul>
-      </div>
-
-      <!-- Hazırlanışı -->
-      <div class="space-y-1.5">
-        <h4 class="text-xs uppercase tracking-wider text-amber-400 font-semibold">Hazırlanışı</h4>
-        <p id="modalInstructions" class="text-sm text-gray-200 leading-relaxed bg-obsidian/70 rounded-xl p-3 border border-white/5 whitespace-pre-line"></p>
-      </div>
-
-      <!-- Garnitür & Kritik Not -->
-      <div class="grid grid-cols-1 gap-2.5">
-        <div class="rounded-xl bg-obsidian/70 border border-white/5 p-3">
-          <p class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Garnitür (Süsleme)</p>
-          <p id="modalGarnish" class="text-xs text-gray-200 mt-0.5"></p>
-        </div>
-        <div id="modalCriticalBox" class="rounded-xl bg-amber-500/10 border border-amber-500/25 p-3">
-          <p class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Kritik Miksoloji Notu</p>
-          <p id="modalCriticalNote" class="text-xs text-amber-100/90 mt-0.5"></p>
-        </div>
-      </div>
-
-      <!-- Kişisel Puan & Bar Notu (Admin Düzenleyebilir) -->
-      <div class="rounded-2xl bg-obsidian border border-white/10 p-3.5 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-gray-300">Kişisel Tadım Puanı</span>
-          <div id="modalStarRating" class="flex gap-1 text-lg"></div>
-        </div>
-        <div>
-          <label class="text-[11px] text-gray-400">Kişisel Bar Notum (Örn: Limonu 20 ml yap)</label>
-          <textarea id="modalPersonalNote" rows="2" placeholder="Not eklemek için Yönetici kilidini açın..." class="w-full mt-1 px-3 py-2 rounded-xl bg-charcoal border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-amber-500"></textarea>
-        </div>
-        <button onclick="saveRecipeNoteChanges()" class="admin-only hidden w-full py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition">
-          Puan ve Notu Kaydet
+        <button onclick="closeRecipeModal()" class="w-full py-3.5 rounded-2xl bg-slatebar hover:bg-white/15 border border-white/15 text-sm font-bold text-white active:scale-[0.99] transition">
+          Kapat
         </button>
       </div>
     </div>
@@ -361,17 +361,17 @@
       </div>
       <div>
         <h3 class="text-base font-bold text-white">Yönetici PIN Doğrulama</h3>
-        <p class="text-xs text-gray-400 mt-1">Apps Script kodundaki PIN kodunu girin (Yönetici PIN kodunu girin)</p>
+        <p id="pinErrorMsg" class="text-xs text-gray-400 mt-1">PIN sunucuda doğrulanır.</p>
       </div>
-      <input id="pinInputField" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-bold py-3 rounded-xl bg-obsidian border border-white/15 text-white focus:outline-none focus:border-amber-500" />
+      <input id="pinInputField" type="password" inputmode="numeric" maxlength="12" placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-bold py-3 rounded-xl bg-obsidian border border-white/15 text-white focus:outline-none focus:border-amber-500" />
       <div class="flex gap-2">
         <button onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-white/5 text-xs font-semibold text-gray-300">İptal</button>
-        <button onclick="confirmAdminPin()" class="flex-1 py-2.5 rounded-xl bg-amber-600 text-xs font-semibold text-white">Kilidi Aç</button>
+        <button id="pinConfirmBtn" onclick="confirmAdminPin()" class="flex-1 py-2.5 rounded-xl bg-amber-600 text-xs font-semibold text-white">Doğrula</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 3: YENİ TARİF EKLEME (ADMIN) -->
+  <!-- MODAL 3: YENİ TARİF EKLEME -->
   <div id="addRecipeModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-charcoal border border-white/15 w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto p-5 space-y-3 animate-fade-in">
       <div class="flex items-center justify-between">
@@ -379,7 +379,7 @@
         <button onclick="closeAddRecipeModal()" class="p-1.5 rounded-lg bg-white/5 text-gray-400">✕</button>
       </div>
       <div class="space-y-2.5 text-xs">
-        <input id="recName" type="text" placeholder="Kokteyl Adı (Örn: Negroni)" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white" />
+        <input id="recName" type="text" placeholder="Kokteyl Adı" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white" />
         <div class="grid grid-cols-2 gap-2">
           <select id="recSpirit" class="px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white">
             <option value="Viski">Viski</option>
@@ -389,126 +389,80 @@
             <option value="Şarap">Şarap</option>
             <option value="Diğer">Diğer</option>
           </select>
-          <input id="recGlass" type="text" placeholder="Bardak & Buz (Örn: Rocks + Büyük küp)" class="px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white" />
+          <input id="recGlass" type="text" placeholder="Bardak & Buz" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white" />
         </div>
-        <input id="recFlavor" type="text" placeholder="Tadım Profili (Örn: Acı-tatlı, bitkisel, sek)" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white" />
-        <textarea id="recIngredients" rows="3" placeholder="Malzemeler (Her satıra bir tane, örn:&#10;30 ml Needle Blackforest Gin&#10;30 ml Campari)" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white"></textarea>
-        <input id="recKeys" type="text" placeholder="Zorunlu Envanter Eşleşmesi (Virgülle: Needle Blackforest Gin, Campari)" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white" />
-        <textarea id="recSteps" rows="3" placeholder="Hazırlanışı (Adım adım)" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white"></textarea>
-        <input id="recGarnish" type="text" placeholder="Garnitür (Örn: Portakal kabuğu)" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white" />
+        <input id="recFlavor" type="text" placeholder="Tadım Profili" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white" />
+        <textarea id="recIngredients" rows="3" placeholder="Malzemeler (Her satıra bir tane)" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white"></textarea>
+        <input id="recKeys" type="text" placeholder="Zorunlu Envanter Eşleşmesi (Virgülle)" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white" />
+        <textarea id="recSteps" rows="3" placeholder="Hazırlanışı" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white"></textarea>
+        <input id="recGarnish" type="text" placeholder="Garnitür" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white" />
         <input id="recCritical" type="text" placeholder="Kritik Not (Opsiyonel)" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white" />
         <button onclick="submitNewRecipe()" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm">Google Sheets'e Kaydet</button>
       </div>
     </div>
   </div>
 
-  <!-- BİLDİRİM TOAST -->
-  <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slatebar border border-amber-500/40 text-xs font-medium text-white shadow-2xl"></div>
+  <div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slatebar border border-amber-500/40 text-xs font-medium text-white shadow-2xl"></div>
 
   <script>
     // =========================================================================
-    // 1. VARSAYILAN YAPILANDIRMA VE BAŞLANGIÇ VERİLERİ (FALLBACK)
+    // 1. GÜVENLİK (ESCAPE) VE YAPILANDIRMA
     // =========================================================================
+    function esc(val) {
+      return String(val == null ? "" : val)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeImageUrl(url) {
+      const s = String(url || "").trim();
+      if (/^img\/[\w.-]+\.(jpg|jpeg|png|webp)$/i.test(s)) return s;
+      if (/^https:\/\/[^\s"'<>]+$/i.test(s)) return s;
+      return "";
+    }
+
     const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbzM-bVSRBEv0ZVR10gtYvPw7MaqP9Fp7f9O9Pup4NTjEkyPc_J5GUwdByKSUi5RuG4ipQ/exec";
+    const AVAILABLE_STATUSES = ["Tam", "Yarım", "Çeyrek", "Az Kaldı", "Var", "Dolu", "Azaldı"];
+    const BOTTLE_STATUSES = ["Tam", "Yarım", "Çeyrek", "Az Kaldı", "Yok"];
+    const SIMPLE_STATUSES = ["Var", "Yok"];
 
-    const INITIAL_ENVANTER = [
-      { ID: 1, Kategori: "Baz İçki", "Malzeme Adı": "Talisker Skye", "Tür / Not": "İsli Single Malt İskoç Viskisi", Durum: "Dolu", "Son Güncelleme": "2026-12-14" },
-      { ID: 2, Kategori: "Baz İçki", "Malzeme Adı": "Johnnie Walker Black Label 12", "Tür / Not": "Harman İskoç Viskisi (12 Yıl)", Durum: "Dolu", "Son Güncelleme": "2026-12-14" },
-      { ID: 3, Kategori: "Baz İçki", "Malzeme Adı": "Needle Blackforest Gin", "Tür / Not": "Kara Orman botanikli kuru cin", Durum: "Dolu", "Son Güncelleme": "2026-12-14" },
-      { ID: 4, Kategori: "Baz İçki", "Malzeme Adı": "Needle Rosé Gin", "Tür / Not": "Gül ve kırmızı meyve notalı cin", Durum: "Dolu", "Son Güncelleme": "2026-12-14" },
-      { ID: 5, Kategori: "Baz İçki", "Malzeme Adı": "Tekirdağ Altın Seri", "Tür / Not": "Meşe fıçıda dinlendirilmiş rakı", Durum: "Dolu", "Son Güncelleme": "2026-12-14" },
-      { ID: 6, Kategori: "Baz İçki", "Malzeme Adı": "Tsipouro (anasonsuz)", "Tür / Not": "Yunan üzüm distilatı (suyla beyazlamaz)", Durum: "Dolu", "Son Güncelleme": "2026-12-14" },
-      { ID: 7, Kategori: "Likör", "Malzeme Adı": "Ramazzotti Limoncello", "Tür / Not": "İtalyan limon likörü", Durum: "Dolu", "Son Güncelleme": "2026-12-14" },
-      { ID: 8, Kategori: "Likör", "Malzeme Adı": "Don Pasquale Pistachio Likör", "Tür / Not": "Kremalı Antep fıstığı likörü", Durum: "Dolu", "Son Güncelleme": "2026-12-14" },
-      { ID: 9, Kategori: "Şarap", "Malzeme Adı": "Uno Primitivo di Manduria", "Tür / Not": "Gövdeli İtalyan kırmızı şarabı", Durum: "Dolu", "Son Güncelleme": "2026-12-14" },
-      { ID: 10, Kategori: "Taze & Sarf", "Malzeme Adı": "Taze Limon", "Tür / Not": "Taze sıkım narenciye (ekşi baz)", Durum: "Bitti", "Son Güncelleme": "2026-12-14" },
-      { ID: 11, Kategori: "Taze & Sarf", "Malzeme Adı": "Basit Şurup (1:1)", "Tür / Not": "1 ölçek beyaz şeker + 1 ölçek sıcak su", Durum: "Bitti", "Son Güncelleme": "2026-12-14" },
-      { ID: 12, Kategori: "Taze & Sarf", "Malzeme Adı": "Soğuk Soda", "Tür / Not": "Yüksek karbonasyonlu sade maden suyu", Durum: "Bitti", "Son Güncelleme": "2026-12-14" },
-      { ID: 13, Kategori: "Taze & Sarf", "Malzeme Adı": "Bal-Zencefil Şurubu", "Tür / Not": "Taze zencefil ve çiçek balı infüzyonu", Durum: "Bitti", "Son Güncelleme": "2026-12-14" }
-    ];
+    const isItemInStock = (durum) => AVAILABLE_STATUSES.includes(String(durum || "").trim());
+    const isBottleCategory = (item) => {
+      const cat = String(item.Kategori || "");
+      const name = String(item["Malzeme Adı"] || "").toLowerCase();
+      return ["Baz İçki", "Likör", "Şarap"].includes(cat) || name.includes("şurup");
+    };
+    const statusBadgeClass = (st) => {
+      const s = String(st || "").trim().toLowerCase();
+      if (s === "tam" || s === "var" || s === "dolu") return "badge-tam";
+      if (s === "yarım" || s === "yarim") return "badge-yarim";
+      if (s === "çeyrek" || s === "ceyrek" || s === "az kaldı" || s === "azaldi" || s === "azaldı") return "badge-az";
+      return "badge-yok";
+    };
 
-    const INITIAL_TARIFLER = [
-      {
-        ID: 1, "Kokteyl Adı": "Rusty Lemon (Viski & Limoncello Duo)", "Ana İçki": "Viski",
-        "Tadım Profili": "Narenciye tatlılığı, isli malt gövdesi, dolgun", "Bardak & Buz": "Rocks bardağı + Büyük tek parça küp buz",
-        "Malzemeler (1x)": "45 ml Johnnie Walker Black Label 12 (veya Talisker Skye)\n25 ml Ramazzotti Limoncello",
-        "Zorunlu Malzeme Anahtarları": "Johnnie Walker Black Label 12, Ramazzotti Limoncello",
-        "Hazırlanışı": "1. Mixing Glass (karıştırma bardağı) içerisini buzla doldurun.\n2. Viski ve Limoncello'yu ekleyip Barspoon (bar kaşığı) ile 20 saniye Stir (karıştırma) yapın.\n3. Büyük küp buzlu Rocks bardağına süzün.",
-        "Garnitür": "Limon kabuğu bükümü (twist)",
-        "Kritik Not": "Limoncello yoğun şekerli olduğu için buzla iyi Dilution (seyreltme) sağlanmazsa içim ağırlaşır.",
-        "Puan (1-5)": 5, "Kişisel Not": ""
-      },
-      {
-        ID: 2, "Kokteyl Adı": "Mediterranean Gin & Limoncello", "Ana İçki": "Cin",
-        "Tadım Profili": "Ferah limon, çam/ardıç ve hafif çiçeksi botanik", "Bardak & Buz": "Soğutulmuş Coupe veya buzlu Rocks bardağı",
-        "Malzemeler (1x)": "45 ml Needle Blackforest Gin (veya Needle Rosé Gin)\n25 ml Ramazzotti Limoncello",
-        "Zorunlu Malzeme Anahtarları": "Needle Blackforest Gin, Ramazzotti Limoncello",
-        "Hazırlanışı": "1. Shaker içerisine bol buz, cin ve Limoncello'yu ekleyin.\n2. 10-12 saniye sertçe Shake (çalkalama) yapın.\n3. Soğutulmuş bardağa Hawthorne Strainer (süzgeç) ile süzün.",
-        "Garnitür": "Taze biberiye dalı veya limon kabuğu",
-        "Kritik Not": "Daha çiçeksi bir profil için Needle Rosé Gin ile birebir aynı ölçüde uygulanabilir.",
-        "Puan (1-5)": 5, "Kişisel Not": ""
-      },
-      {
-        ID: 3, "Kokteyl Adı": "New York Sour (Primitivo Float)", "Ana İçki": "Viski",
-        "Tadım Profili": "Ekşi-tatlı malt gövdesi üzerinde meyvemsi kırmızı şarap", "Bardak & Buz": "Rocks bardağı + Büyük küp buz",
-        "Malzemeler (1x)": "60 ml Johnnie Walker Black Label 12\n25 ml Taze Limon\n15 ml Basit Şurup (1:1)\n15 ml Uno Primitivo di Manduria",
-        "Zorunlu Malzeme Anahtarları": "Johnnie Walker Black Label 12, Taze Limon, Basit Şurup (1:1), Uno Primitivo di Manduria",
-        "Hazırlanışı": "1. Viski, taze limon suyu ve basit şurubu buz dolu Shaker'da 12-15 saniye sertçe Shake (çalkalama) yapın.\n2. Büyük küp buzlu Rocks bardağına süzün.\n3. Barspoon (bar kaşığı) sırtını yüzeye yaklaştırıp Uno Primitivo di Manduria şarabını yavaşça Float (yüzdürme) yapın.",
-        "Garnitür": "Yok (şarap katmanı görsel garnitürdür)",
-        "Kritik Not": "Primitivo gövdeli bir şarap olduğu için kaşık sırtından çok yavaş dökülmezse dibe çöker.",
-        "Puan (1-5)": 5, "Kişisel Not": ""
-      },
-      {
-        ID: 4, "Kokteyl Adı": "Blackforest Gin Fizz", "Ana İçki": "Cin",
-        "Tadım Profili": "Narenciye, çam, orman meyvesi ve köpüklü ferahlık", "Bardak & Buz": "Highball (uzun) bardağı + Küp buz",
-        "Malzemeler (1x)": "50 ml Needle Blackforest Gin\n25 ml Taze Limon\n15 ml Basit Şurup (1:1)\n70 ml Soğuk Soda",
-        "Zorunlu Malzeme Anahtarları": "Needle Blackforest Gin, Taze Limon, Basit Şurup (1:1), Soğuk Soda",
-        "Hazırlanışı": "1. Cin, limon suyu ve basit şurubu buzla birlikte Shaker'da 12 saniye çalkalayın.\n2. Buz dolu Highball bardağına süzün.\n3. Üzerini soğuk soda ile tamamlayıp tek tur nazikçe karıştırın.",
-        "Garnitür": "Limon dilimi ve taze nane",
-        "Kritik Not": "Sodayı kesinlikle Shaker içine koymayın; bardağı tamamlarken ekleyin.",
-        "Puan (1-5)": 4, "Kişisel Not": ""
-      },
-      {
-        ID: 5, "Kokteyl Adı": "Tsipouro Mediterranean Collins", "Ana İçki": "Tsipouro",
-        "Tadım Profili": "Üzüm distilatı karakterli, narenciye asiditeli ve gevrek", "Bardak & Buz": "Highball bardağı + Küp buz",
-        "Malzemeler (1x)": "50 ml Tsipouro (anasonsuz)\n20 ml Ramazzotti Limoncello\n20 ml Taze Limon\n60 ml Soğuk Soda",
-        "Zorunlu Malzeme Anahtarları": "Tsipouro (anasonsuz), Ramazzotti Limoncello, Taze Limon, Soğuk Soda",
-        "Hazırlanışı": "1. Tsipouro, Limoncello ve limon suyunu buzla 10 saniye Shake (çalkalama) yapın.\n2. Buz dolu Highball bardağına süzüp soğuk soda ile tamamlayın.",
-        "Garnitür": "Limon çarkı ve taze fesleğen yaprağı",
-        "Kritik Not": "Limoncello şeker içerdiği için ayrıca basit şurup eklemeyin; taze limon suyu tatlılığı dengeler.",
-        "Puan (1-5)": 5, "Kişisel Not": ""
-      },
-      {
-        ID: 6, "Kokteyl Adı": "Penicillin Variation (Talisker Float)", "Ana İçki": "Viski",
-        "Tadım Profili": "İsli, deniz tuzu, baharatlı zencefil ve sıcak bal dengesi", "Bardak & Buz": "Rocks bardağı + Büyük küp buz",
-        "Malzemeler (1x)": "45 ml Johnnie Walker Black Label 12\n15 ml Talisker Skye\n22.5 ml Taze Limon\n20 ml Bal-Zencefil Şurubu",
-        "Zorunlu Malzeme Anahtarları": "Johnnie Walker Black Label 12, Talisker Skye, Taze Limon, Bal-Zencefil Şurubu",
-        "Hazırlanışı": "1. Johnnie Walker Black Label 12, taze limon suyu ve bal-zencefil şurubunu buzla 15 saniye sertçe çalkalayın.\n2. Büyük küp buzlu Rocks bardağına Double Strain (çift süzme) ile süzün.\n3. Üzerine 15 ml Talisker Skye'ı Float (yüzdürme) olarak gezdirin.",
-        "Garnitür": "Şekerlenmiş zencefil veya limon kabuğu",
-        "Kritik Not": "Talisker Skye'ın isli aroması buruna ilk temas edeceği için karıştırmadan servis edin.",
-        "Puan (1-5)": 5, "Kişisel Not": ""
-      }
-    ];
-
-    // =========================================================================
-    // 2. UYGULAMA DURUMU (STATE)
-    // =========================================================================
     let state = {
       apiUrl: localStorage.getItem("bar_api_url") || DEFAULT_API_URL,
-      envanter: JSON.parse(localStorage.getItem("bar_envanter") || "null") || INITIAL_ENVANTER,
-      tarifler: JSON.parse(localStorage.getItem("bar_tarifler") || "null") || INITIAL_TARIFLER,
+      envanter: JSON.parse(localStorage.getItem("bar_envanter") || "[]"),
+      tarifler: JSON.parse(localStorage.getItem("bar_tarifler") || "[]"),
       adminPin: sessionStorage.getItem("bar_admin_pin") || "",
-      selectedSpirit: "Tümü",
+      viewMode: localStorage.getItem("bar_view_mode") || "guest",
+      selectedFilter: "Tümü",
       activeRecipeId: null,
       portionMultiplier: 1,
-      modalRating: 5
+      modalRating: 5,
+      guestRecipeOpen: false,
+      wakeLock: null
     };
 
     // =========================================================================
-    // 3. BAŞLATMA VE GOOGLE SHEETS SENKRONİZASYONU
+    // 2. BAŞLATMA VE SUNUCU İLETİŞİMİ
     // =========================================================================
     window.onload = function() {
       document.getElementById("apiUrlInput").value = state.apiUrl;
+      applyViewModeUI();
       updateAdminUI();
       renderAll();
       syncWithBackend(false);
@@ -524,18 +478,17 @@
       refreshIcon.classList.add("animate-spin");
 
       try {
-        const response = await fetch(state.apiUrl, { method: "GET" });
+        const pinParam = state.adminPin ? `?pin=${encodeURIComponent(state.adminPin)}` : "";
+        const response = await fetch(state.apiUrl + pinParam, { method: "GET" });
         const data = await response.json();
 
         if (data.status === "success" && Array.isArray(data.envanter) && Array.isArray(data.tarifler)) {
-          if (data.envanter.length > 0) state.envanter = data.envanter;
-          if (data.tarifler.length > 0) state.tarifler = data.tarifler;
-
+          state.envanter = data.envanter;
+          state.tarifler = data.tarifler;
           saveLocalCache();
           renderAll();
 
-          const now = new Date();
-          const timeStr = now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+          const timeStr = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
           indicator.className = "w-2 h-2 rounded-full bg-emerald-500";
           statusText.textContent = `Canlı (${timeStr})`;
           if (showToastMsg) showToast("Google Sheets ile eşitlendi ✓");
@@ -543,71 +496,124 @@
           throw new Error(data.message || "Veri biçimi hatalı");
         }
       } catch (err) {
-        console.warn("Senkronizasyon uyarısı (yerel önbellek aktif):", err);
         indicator.className = "w-2 h-2 rounded-full bg-amber-500";
         statusText.textContent = "Yerel Önbellek";
-        if (showToastMsg) showToast("Canlı bağlantı kurulamadı, yerel veri kullanılıyor.");
+        if (showToastMsg) showToast("Bağlantı kurulamadı, yerel veri kullanılıyor.");
       } finally {
         refreshIcon.classList.remove("animate-spin");
       }
     }
 
     function saveLocalCache() {
-      localStorage.setItem("bar_envanter", JSON.stringify(state.envanter));
-      localStorage.setItem("bar_tarifler", JSON.stringify(state.tarifler));
+      try {
+        localStorage.setItem("bar_envanter", JSON.stringify(state.envanter));
+        localStorage.setItem("bar_tarifler", JSON.stringify(state.tarifler));
+      } catch {}
     }
 
     async function postToBackend(payload) {
       if (!state.adminPin) {
-        showToast("Bu işlem için Yönetici kilidini açmalısınız.");
-        return { status: "error" };
+        return { status: "error", message: "Bu işlem için Yönetici kilidini açmalısınız." };
       }
       payload.pin = state.adminPin;
-
       try {
         const res = await fetch(state.apiUrl, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        const result = await res.json();
-        if (result.status !== "success") {
-          showToast("Hata: " + (result.message || "İşlem başarısız"));
-        }
-        return result;
+        return await res.json();
       } catch (err) {
-        showToast("Sunucu bağlantısı kurulamadı (Yerel kaydedildi).");
-        return { status: "offline" };
+        return { status: "error", message: "Sunucuya ulaşılamadı. Değişiklik geri alındı." };
       }
     }
 
     // =========================================================================
-    // 4. ENVANTER EŞLEŞTİRME & EKSİK ANALİZİ MANTIĞI
+    // 3. MİSAFİR / BARMEN MOD & WAKE LOCK
+    // =========================================================================
+    function toggleViewMode() {
+      state.viewMode = state.viewMode === "guest" ? "bartender" : "guest";
+      state.selectedFilter = "Tümü";
+      try { localStorage.setItem("bar_view_mode", state.viewMode); } catch {}
+      applyViewModeUI();
+      renderAll();
+      showToast(state.viewMode === "bartender" ? "Barmen modu açıldı" : "Misafir moduna dönüldü");
+    }
+
+    function applyViewModeUI() {
+      const isBartender = state.viewMode === "bartender";
+      document.getElementById("modeToggleBtn").textContent = isBartender ? "Misafir" : "Barmen";
+      document.getElementById("modeBadgePill").textContent = isBartender ? "Barmen Modu" : "Misafir";
+      document.getElementById("menuSubtitleLabel").textContent = isBartender ? "Şu An Servis Edilebilir" : "Menüde Şu An";
+      document.getElementById("menuSubtitleDesc").textContent = isBartender
+        ? "Evdeki mevcut stoklara göre filtrelendi."
+        : "Beğendiğin kokteyle dokun, içindekileri gör.";
+
+      document.querySelectorAll(".bartender-only").forEach(el => {
+        el.classList.toggle("hidden", !isBartender);
+      });
+      if (!isBartender) switchTab("menu");
+    }
+
+    async function requestWakeLock() {
+      if (state.viewMode !== "bartender" || !("wakeLock" in navigator)) return;
+      try {
+        state.wakeLock = await navigator.wakeLock.request("screen");
+        document.getElementById("modalWakeBadge").classList.remove("hidden");
+        state.wakeLock.addEventListener("release", () => {
+          document.getElementById("modalWakeBadge").classList.add("hidden");
+        });
+      } catch {}
+    }
+
+    async function releaseWakeLock() {
+      if (state.wakeLock) {
+        try { await state.wakeLock.release(); } catch {}
+        state.wakeLock = null;
+      }
+      document.getElementById("modalWakeBadge").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // 4. STOK & YARDIMCILAR
     // =========================================================================
     function getAvailableItemNames() {
       return state.envanter
-        .filter(item => item.Durum === "Dolu" || item.Durum === "Azaldı")
+        .filter(item => isItemInStock(item.Durum))
         .map(item => String(item["Malzeme Adı"]).trim().toLowerCase());
     }
 
     function analyzeRecipeAvailability(recipe) {
       const available = getAvailableItemNames();
       const rawKeys = String(recipe["Zorunlu Malzeme Anahtarları"] || "");
-      const requiredKeys = rawKeys
-        .split(",")
-        .map(k => k.trim())
-        .filter(Boolean);
+      const requiredKeys = rawKeys.split(",").map(k => k.trim()).filter(Boolean);
 
       const missing = requiredKeys.filter(req => {
         const reqLower = req.toLowerCase();
         return !available.some(av => av === reqLower || av.includes(reqLower) || reqLower.includes(av));
       });
 
-      return {
-        isReady: missing.length === 0,
-        missingCount: missing.length,
-        missingItems: missing
-      };
+      return { isReady: missing.length === 0, missingCount: missing.length, missingItems: missing };
+    }
+
+    function parseGlassIceMethod(rec) {
+      const raw = String(rec["Bardak & Buz"] || "");
+      const parts = raw.split("+").map(s => s.trim());
+      const glass = parts[0] || "Kokteyl bardağı";
+      const ice = parts[1] || "Buz";
+      const steps = String(rec["Hazırlanışı"] || "").toLowerCase();
+      let method = "Build";
+      if (steps.includes("shake") || steps.includes("çalkala")) method = "Shake";
+      else if (steps.includes("stir") || steps.includes("karıştırma bardağı")) method = "Stir";
+      if (steps.includes("float") || steps.includes("yüzdür")) method += " + Float";
+      return { glass, ice, method };
+    }
+
+    function getRecipeImage(rec) {
+      const g = safeImageUrl(rec["Görsel"]);
+      if (g) return g;
+      const id = Number(rec.ID);
+      return Number.isInteger(id) && id > 0 ? `img/${id}.jpg` : "";
     }
 
     function computeUnlockAnalyzer() {
@@ -628,49 +634,65 @@
       }
 
       const top3 = entries.slice(0, 3).map(([name, count]) =>
-        `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-semibold">${name} (+${count} tarif)</span>`
+        `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-semibold">${esc(name)} (+${count} tarif)</span>`
       ).join(" ");
 
       el.innerHTML = `Dolabına şu malzemeleri eklersen yeni reçetelerin kilidi açılır:<br><div class="flex flex-wrap gap-1.5 mt-2">${top3}</div>`;
     }
 
     // =========================================================================
-    // 5. ARAYÜZ ÇİZİMİ (RENDER FONKSİYONLARI)
+    // 5. ARAYÜZ ÇİZİMİ (TÜM METİNLER ESCAPE EDİLİR)
     // =========================================================================
     function renderAll() {
-      renderSpiritFilters();
+      renderMenuFilters();
       renderMenuTab();
       renderAllRecipesTab();
       renderInventoryTab();
       computeUnlockAnalyzer();
     }
 
-    function renderSpiritFilters() {
-      const spirits = ["Tümü", ...new Set(state.tarifler.map(r => r["Ana İçki"]).filter(Boolean))];
-      const container = document.getElementById("menuSpiritFilters");
-      container.innerHTML = spirits.map(sp => {
-        const active = state.selectedSpirit === sp;
-        return `<button onclick="selectSpiritFilter('${sp}')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition ${
+    function renderMenuFilters() {
+      const isGuest = state.viewMode === "guest";
+      const options = isGuest
+        ? ["Tümü", "Hafif", "Ferah", "Tatlı", "Ekşi", "Sert"]
+        : ["Tümü", ...new Set(state.tarifler.map(r => String(r["Ana İçki"] || "").trim()).filter(Boolean))];
+
+      if (!options.includes(state.selectedFilter)) state.selectedFilter = "Tümü";
+
+      const bar = document.getElementById("menuFiltersBar");
+      bar.replaceChildren(...options.map(opt => {
+        const active = state.selectedFilter === opt;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = opt;
+        btn.className = `px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition ${
           active
             ? "bg-amber-600 border-amber-500 text-white shadow-md shadow-amber-900/30"
             : "bg-charcoal border-white/10 text-gray-300 hover:border-white/25"
-        }">${sp}</button>`;
-      }).join("");
-    }
-
-    function selectSpiritFilter(spirit) {
-      state.selectedSpirit = spirit;
-      renderAll();
+        }`;
+        btn.onclick = () => { state.selectedFilter = opt; renderAll(); };
+        return btn;
+      }));
     }
 
     function renderMenuTab() {
-      const search = document.getElementById("menuSearchInput").value.trim().toLowerCase();
+      const isGuest = state.viewMode === "guest";
+      const searchEl = document.getElementById("menuSearchInput");
+      const search = (!isGuest && searchEl) ? searchEl.value.trim().toLowerCase() : "";
+
       const readyRecipes = state.tarifler.filter(rec => {
-        const { isReady } = analyzeRecipeAvailability(rec);
-        if (!isReady) return false;
-        if (state.selectedSpirit !== "Tümü" && rec["Ana İçki"] !== state.selectedSpirit) return false;
+        if (!analyzeRecipeAvailability(rec).isReady) return false;
+        if (state.selectedFilter !== "Tümü") {
+          if (isGuest) {
+            const sertlik = String(rec["Sertlik"] || "").trim();
+            const tat = String(rec["Tat Etiketi"] || "").trim();
+            if (sertlik !== state.selectedFilter && tat !== state.selectedFilter) return false;
+          } else {
+            if (String(rec["Ana İçki"] || "").trim() !== state.selectedFilter) return false;
+          }
+        }
         if (search) {
-          const blob = `${rec["Kokteyl Adı"]} ${rec["Tadım Profili"]} ${rec["Malzemeler (1x)"]}`.toLowerCase();
+          const blob = `${rec["Kokteyl Adı"] || ""} ${rec["Tadım Profili"] || ""} ${rec["Malzemeler (1x)"] || ""}`.toLowerCase();
           if (!blob.includes(search)) return false;
         }
         return true;
@@ -678,79 +700,107 @@
 
       document.getElementById("readyCountTitle").textContent = readyRecipes.length;
       const container = document.getElementById("readyCocktailsList");
+      container.className = isGuest ? "grid grid-cols-2 gap-3" : "grid grid-cols-1 gap-3";
 
       if (readyRecipes.length === 0) {
+        container.className = "grid grid-cols-1";
         container.innerHTML = `
           <div class="rounded-2xl bg-charcoal border border-white/10 p-6 text-center space-y-2">
             <p class="text-sm font-semibold text-gray-200">Bu filtrede hazır kokteyl bulunamadı</p>
-            <p class="text-xs text-gray-400">Envanter sekmesinden taze malzemelerini (Taze Limon, Soda vb.) "Dolu" olarak işaretleyerek yeni tariflerin kilidini açabilirsin.</p>
+            <p class="text-xs text-gray-400">Başka bir tat veya filtre seçebilirsin.</p>
           </div>`;
         return;
       }
 
-      container.innerHTML = readyRecipes.map(rec => createRecipeCardHTML(rec, true)).join("");
+      container.innerHTML = isGuest
+        ? readyRecipes.map(createGuestGridCardHTML).join("")
+        : readyRecipes.map(createBartenderCardHTML).join("");
     }
 
-    function renderAllRecipesTab() {
-      const container = document.getElementById("allCocktailsList");
-      container.innerHTML = state.tarifler.map(rec => createRecipeCardHTML(rec, false)).join("");
-    }
-
-    function createRecipeCardHTML(rec, isMenuView) {
-      const status = analyzeRecipeAvailability(rec);
-      const stars = "★".repeat(Number(rec["Puan (1-5)"] || 5));
-      let badgeHTML = "";
-
-      if (status.isReady) {
-        badgeHTML = `<span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Hazır ✓</span>`;
-      } else if (status.missingCount === 1) {
-        badgeHTML = `<span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">1 Eksik: ${status.missingItems[0]}</span>`;
-      } else {
-        badgeHTML = `<span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">${status.missingCount} Eksik</span>`;
-      }
+    function createGuestGridCardHTML(rec) {
+      const id = Number(rec.ID) || 0;
+      const imgSrc = getRecipeImage(rec);
+      const sertlik = String(rec["Sertlik"] || "").trim();
+      const sertlikBadge = sertlik
+        ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-obsidian/80 backdrop-blur-sm text-amber-300 border border-white/15">${esc(sertlik)}</span>`
+        : "";
 
       return `
-        <div onclick="openRecipeModal(${rec.ID})" class="rounded-2xl bg-charcoal hover:bg-slatebar/80 border border-white/10 p-4 cursor-pointer transition active:scale-[0.99] space-y-2">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-400">${rec["Ana İçki"]}</span>
-                <span class="text-xs text-amber-400/80">${stars}</span>
-              </div>
-              <h3 class="text-base font-bold text-white mt-0.5">${rec["Kokteyl Adı"]}</h3>
+        <button type="button" onclick="openRecipeModal(${id})" class="text-left rounded-2xl bg-charcoal hover:bg-slatebar border border-white/10 overflow-hidden transition active:scale-[0.98] flex flex-col">
+          <div class="relative w-full aspect-square bg-obsidian overflow-hidden">
+            ${imgSrc ? `<img src="${esc(imgSrc)}" alt="${esc(rec["Kokteyl Adı"])}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />` : ""}
+            <div class="${imgSrc ? "hidden" : ""} w-full h-full flex items-center justify-center text-amber-500/30">
+              <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 22h8"/><path d="M12 11v11"/><path d="m19 3-7 8-7-8Z"/></svg>
             </div>
-            ${badgeHTML}
+            ${sertlikBadge}
           </div>
-          <p class="text-xs text-gray-300 line-clamp-1">${rec["Tadım Profili"]}</p>
-          <div class="flex items-center justify-between pt-1 text-[11px] text-gray-400 border-t border-white/5">
-            <span>${rec["Bardak & Buz"]}</span>
-            <span class="text-amber-400 font-medium">Reçeteyi Aç →</span>
+          <div class="p-3 flex-1 flex flex-col justify-between gap-1">
+            <h3 class="text-sm font-bold text-white leading-snug line-clamp-2">${esc(rec["Kokteyl Adı"])}</h3>
+            <p class="text-[11px] text-gray-400 line-clamp-1">${esc(rec["Tadım Profili"])}</p>
+          </div>
+        </button>
+      `;
+    }
+
+    function createBartenderCardHTML(rec) {
+      const id = Number(rec.ID) || 0;
+      const status = analyzeRecipeAvailability(rec);
+      const imgSrc = getRecipeImage(rec);
+      const sertlik = String(rec["Sertlik"] || "").trim();
+      const metaLine = [rec["Ana İçki"], sertlik].filter(Boolean).map(esc).join(" · ");
+
+      const badgeHTML = status.isReady
+        ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0">Hazır ✓</span>`
+        : status.missingCount === 1
+          ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 shrink-0">1 Eksik: ${esc(status.missingItems[0])}</span>`
+          : `<span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30 shrink-0">${status.missingCount} Eksik</span>`;
+
+      return `
+        <div onclick="openRecipeModal(${id})" class="rounded-2xl bg-charcoal hover:bg-slatebar/80 border border-white/10 p-3 cursor-pointer transition active:scale-[0.99] flex gap-3 items-center">
+          <div class="w-16 h-16 rounded-xl bg-obsidian overflow-hidden shrink-0 border border-white/10">
+            ${imgSrc ? `<img src="${esc(imgSrc)}" alt="${esc(rec["Kokteyl Adı"])}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'" />` : ""}
+          </div>
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-amber-400">${metaLine}</span>
+                <h3 class="text-sm font-bold text-white truncate">${esc(rec["Kokteyl Adı"])}</h3>
+              </div>
+              ${badgeHTML}
+            </div>
+            <p class="text-[11px] text-gray-400 truncate">${esc(rec["Bardak & Buz"])}</p>
           </div>
         </div>
       `;
     }
 
+    function renderAllRecipesTab() {
+      const searchEl = document.getElementById("allSearchInput");
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : "";
+      const list = state.tarifler.filter(rec => {
+        if (!q) return true;
+        const blob = `${rec["Kokteyl Adı"] || ""} ${rec["Ana İçki"] || ""} ${rec["Tadım Profili"] || ""} ${rec["Malzemeler (1x)"] || ""}`.toLowerCase();
+        return blob.includes(q);
+      });
+      document.getElementById("allCocktailsList").innerHTML = list.map(createBartenderCardHTML).join("");
+    }
+
     function renderInventoryTab() {
-      // Alışveriş listesi (Bitti veya Azaldı)
-      const shoppingItems = state.envanter.filter(i => i.Durum === "Bitti" || i.Durum === "Azaldı");
+      const lowStatuses = ["Yok", "Bitti", "Az Kaldı", "Çeyrek", "Azaldı"];
+      const shoppingItems = state.envanter.filter(i => lowStatuses.includes(String(i.Durum || "").trim()));
       document.getElementById("shoppingCountBadge").textContent = shoppingItems.length;
       const shopContainer = document.getElementById("shoppingListContainer");
 
       if (shoppingItems.length === 0) {
         shopContainer.innerHTML = `<span class="text-xs text-emerald-400">Tüm stoklar tam! Eksik ürün yok.</span>`;
       } else {
-        shopContainer.innerHTML = shoppingItems.map(item => {
-          const isOut = item.Durum === "Bitti";
-          return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-medium border ${
-            isOut ? "bg-rose-500/15 text-rose-200 border-rose-500/30" : "bg-amber-500/15 text-amber-200 border-amber-500/30"
-          }">
-            <span>${item["Malzeme Adı"]}</span>
-            <span class="text-[10px] opacity-75">(${item.Durum})</span>
-          </span>`;
-        }).join("");
+        shopContainer.innerHTML = shoppingItems.map(item => `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-medium ${statusBadgeClass(item.Durum)}">
+            <span>${esc(item["Malzeme Adı"])}</span>
+            <span class="text-[10px] opacity-80">(${esc(item.Durum)})</span>
+          </span>`).join("");
       }
 
-      // Kategorilere göre envanter
       const categories = [...new Set(state.envanter.map(i => i.Kategori || "Diğer"))];
       const invContainer = document.getElementById("inventoryCategoriesContainer");
       const isAdmin = Boolean(state.adminPin);
@@ -758,28 +808,19 @@
       invContainer.innerHTML = categories.map(cat => {
         const items = state.envanter.filter(i => (i.Kategori || "Diğer") === cat);
         const rowsHTML = items.map(item => {
-          const statuses = ["Dolu", "Azaldı", "Bitti"];
+          const itemId = Number(item.ID) || 0;
+          const statuses = isBottleCategory(item) ? BOTTLE_STATUSES : SIMPLE_STATUSES;
           const controlsHTML = isAdmin
-            ? `<div class="flex rounded-xl bg-obsidian p-1 border border-white/10 shrink-0">
-                ${statuses.map(st => {
-                  const active = item.Durum === st;
-                  let activeClass = "text-gray-400 hover:text-white";
-                  if (active && st === "Dolu") activeClass = "bg-emerald-600 text-white";
-                  if (active && st === "Azaldı") activeClass = "bg-amber-600 text-white";
-                  if (active && st === "Bitti") activeClass = "bg-rose-600 text-white";
-                  return `<button onclick="changeInventoryStatus(${item.ID}, '${st}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${activeClass}">${st}</button>`;
-                }).join("")}
-              </div>`
-            : `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${
-                item.Durum === "Dolu" ? "bg-emerald-500/15 text-emerald-300" :
-                item.Durum === "Azaldı" ? "bg-amber-500/15 text-amber-300" : "bg-rose-500/15 text-rose-300"
-              }">${item.Durum}</span>`;
+            ? `<select onchange="changeInventoryStatus(${itemId}, this.value)" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-obsidian border border-white/15 text-white focus:outline-none focus:border-amber-500">
+                ${statuses.map(st => `<option value="${esc(st)}" ${item.Durum === st ? "selected" : ""}>${esc(st)}</option>`).join("")}
+               </select>`
+            : `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold shrink-0 ${statusBadgeClass(item.Durum)}">${esc(item.Durum)}</span>`;
 
           return `
             <div class="flex items-center justify-between gap-3 py-3 border-b border-white/5 last:border-0">
               <div class="min-w-0">
-                <p class="text-sm font-semibold text-white truncate">${item["Malzeme Adı"]}</p>
-                <p class="text-xs text-gray-400 truncate">${item["Tür / Not"] || ""}</p>
+                <p class="text-sm font-semibold text-white truncate">${esc(item["Malzeme Adı"])}</p>
+                <p class="text-xs text-gray-400 truncate">${esc(item["Tür / Not"])}</p>
               </div>
               ${controlsHTML}
             </div>
@@ -788,7 +829,7 @@
 
         return `
           <div class="rounded-2xl bg-charcoal border border-white/10 p-4">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">${cat}</h4>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">${esc(cat)}</h4>
             <div>${rowsHTML}</div>
           </div>
         `;
@@ -796,36 +837,94 @@
     }
 
     // =========================================================================
-    // 6. KULLANICI ETKİLEŞİMLERİ & PORSİYON ÇARPANI
+    // 6. DETAY MODAL & GENİŞLETİLMİŞ ÖLÇÜ ÇARPANI
     // =========================================================================
-    function scaleIngredientLine(line, multiplier) {
-      if (multiplier === 1) return line;
-      // Satır başındaki veya içindeki "45 ml", "22.5 ml", "60-80 ml", "15 g" gibi ölçüleri çarpar
-      return line.replace(/(\d+(?:[.,]\d+)?)(?:\s*[-–]\s*(\d+(?:[.,]\d+)?))?\s*(ml|cl|g|gr|dash|barspoon)/gi, (match, n1, n2, unit) => {
-        const v1 = parseFloat(n1.replace(",", ".")) * multiplier;
-        const f1 = Number.isInteger(v1) ? v1 : v1.toFixed(1).replace(/\.0$/, "");
-        if (n2) {
-          const v2 = parseFloat(n2.replace(",", ".")) * multiplier;
-          const f2 = Number.isInteger(v2) ? v2 : v2.toFixed(1).replace(/\.0$/, "");
-          return `${f1}–${f2} ${unit}`;
-        }
-        return `${f1} ${unit}`;
-      });
+    function splitMeasureAndName(line, multiplier) {
+      const m = String(line || "").trim().match(
+        /^(\d+(?:[.,]\d+)?(?:\s*[-–]\s*\d+(?:[.,]\d+)?)?\s*(?:ml|cl|g|gr|adet|dilim|yaprak|dal|parça|küp|yemek\s*kaşığı|tatlı\s*kaşığı|çay\s*kaşığı|damla|tutam|dash|barspoon))\s+(.*)$/i
+      );
+      if (!m) return { measure: "•", name: String(line || "").trim() };
+      let measure = m[1];
+      if (multiplier !== 1) {
+        measure = measure.replace(/(\d+(?:[.,]\d+)?)/g, (num) => {
+          const v = parseFloat(num.replace(",", ".")) * multiplier;
+          return Number.isInteger(v) ? v : v.toFixed(1).replace(/\.0$/, "");
+        });
+      }
+      return { measure, name: m[2].trim() };
     }
 
     function openRecipeModal(id) {
       const rec = state.tarifler.find(r => Number(r.ID) === Number(id));
       if (!rec) return;
 
+      const isGuest = state.viewMode === "guest";
       state.activeRecipeId = rec.ID;
       state.portionMultiplier = 1;
       state.modalRating = Number(rec["Puan (1-5)"] || 5);
+      state.guestRecipeOpen = false;
 
-      document.getElementById("modalSpiritBadge").textContent = rec["Ana İçki"];
-      document.getElementById("modalRecipeTitle").textContent = rec["Kokteyl Adı"];
-      document.getElementById("modalFlavorProfile").textContent = rec["Tadım Profili"];
-      document.getElementById("modalGlassIce").textContent = rec["Bardak & Buz"];
-      document.getElementById("modalInstructions").textContent = rec["Hazırlanışı"];
+      const imgWrap = document.getElementById("modalImageWrap");
+      const imgSrc = getRecipeImage(rec);
+      if (imgSrc) {
+        imgWrap.classList.remove("hidden");
+        document.getElementById("modalImage").src = imgSrc;
+        document.getElementById("modalImage").alt = rec["Kokteyl Adı"] || "";
+      } else {
+        imgWrap.classList.add("hidden");
+      }
+
+      // Sertlik boşsa rozeti gizle
+      const sBadge = document.getElementById("modalStrengthBadge");
+      const sertlikVal = String(rec["Sertlik"] || "").trim();
+      if (sertlikVal) {
+        sBadge.textContent = sertlikVal;
+        sBadge.classList.remove("hidden");
+      } else {
+        sBadge.classList.add("hidden");
+      }
+
+      const tBadge = document.getElementById("modalTasteBadge");
+      const tatVal = String(rec["Tat Etiketi"] || rec["Ana İçki"] || "").trim();
+      if (tatVal) {
+        tBadge.textContent = tatVal;
+        tBadge.classList.remove("hidden");
+      } else {
+        tBadge.classList.add("hidden");
+      }
+
+      document.getElementById("modalRecipeTitle").textContent = rec["Kokteyl Adı"] || "";
+      document.getElementById("modalFlavorProfile").textContent = rec["Tadım Profili"] || "";
+
+      const meta = parseGlassIceMethod(rec);
+      document.getElementById("metaGlass").textContent = meta.glass;
+      document.getElementById("metaIce").textContent = meta.ice;
+      document.getElementById("metaMethod").textContent = meta.method;
+      document.getElementById("bartenderMetaGrid").classList.toggle("hidden", isGuest);
+
+      const rawLines = String(rec["Malzemeler (1x)"] || "").split(/\n|;/).map(s => s.trim()).filter(Boolean);
+      document.getElementById("guestIngredientsSection").classList.toggle("hidden", !isGuest);
+      document.getElementById("guestIngredientsList").innerHTML = rawLines.map(line => {
+        const { name } = splitMeasureAndName(line, 1);
+        return `<li class="px-2.5 py-1 rounded-xl text-xs bg-obsidian border border-white/10 text-gray-200">${esc(name)}</li>`;
+      }).join("");
+
+      const revealBtn = document.getElementById("guestRevealBtn");
+      revealBtn.classList.toggle("hidden", !isGuest);
+      revealBtn.textContent = "Tarifi Göster (Ölçü & Yapılış)";
+      document.getElementById("recipeDetailsBlock").classList.toggle("hidden", isGuest);
+      document.getElementById("bartenderNoteBox").classList.toggle("hidden", isGuest);
+
+      const stepsRaw = String(rec["Hazırlanışı"] || "")
+        .split(/\n|(?<=\.)\s+/)
+        .map(s => s.replace(/^\d+[\.\)]\s*/, "").trim())
+        .filter(Boolean);
+      document.getElementById("modalInstructionsList").innerHTML = stepsRaw.map((st, idx) => `
+        <li class="flex items-start gap-2.5 text-sm text-gray-200 leading-snug">
+          <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+          <span>${esc(st)}</span>
+        </li>`).join("");
+
       document.getElementById("modalGarnish").textContent = rec["Garnitür"] || "Yok";
 
       const critBox = document.getElementById("modalCriticalBox");
@@ -845,11 +944,21 @@
       renderModalStars();
 
       document.getElementById("recipeModal").classList.remove("hidden");
+      if (!isGuest) requestWakeLock();
+    }
+
+    function toggleGuestRecipe() {
+      state.guestRecipeOpen = !state.guestRecipeOpen;
+      document.getElementById("recipeDetailsBlock").classList.toggle("hidden", !state.guestRecipeOpen);
+      document.getElementById("guestRevealBtn").textContent = state.guestRecipeOpen
+        ? "Tarifi Gizle"
+        : "Tarifi Göster (Ölçü & Yapılış)";
     }
 
     function closeRecipeModal() {
       document.getElementById("recipeModal").classList.add("hidden");
       state.activeRecipeId = null;
+      releaseWakeLock();
     }
 
     function setPortionMultiplier(mult) {
@@ -871,19 +980,19 @@
       const rec = state.tarifler.find(r => Number(r.ID) === Number(state.activeRecipeId));
       if (!rec) return;
 
-      const lines = String(rec["Malzemeler (1x)"] || "").split("\n").filter(Boolean);
+      const lines = String(rec["Malzemeler (1x)"] || "").split(/\n|;/).map(s => s.trim()).filter(Boolean);
       const available = getAvailableItemNames();
 
       document.getElementById("modalIngredientsList").innerHTML = lines.map(line => {
-        const scaled = scaleIngredientLine(line, state.portionMultiplier);
+        const { measure, name } = splitMeasureAndName(line, state.portionMultiplier);
         const lineLower = line.toLowerCase();
         const inStock = available.some(av => lineLower.includes(av));
-        return `<li class="flex items-center justify-between gap-2">
-          <span>• ${scaled}</span>
-          <span class="text-[10px] px-1.5 py-0.5 rounded ${inStock ? "bg-emerald-500/15 text-emerald-400" : "bg-rose-500/15 text-rose-400"}">
-            ${inStock ? "Stokta" : "Eksik"}
-          </span>
-        </li>`;
+        return `
+          <div class="flex items-center gap-3 py-2.5">
+            <span class="w-24 text-right text-base font-bold text-amber-300 tabular-nums shrink-0">${esc(measure)}</span>
+            <span class="text-sm text-gray-100 flex-1 leading-snug">${esc(name)}</span>
+            ${state.viewMode === "bartender" && !inStock ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 shrink-0">Eksik</span>` : ""}
+          </div>`;
       }).join("");
     }
 
@@ -901,92 +1010,94 @@
       renderModalStars();
     }
 
+    // =========================================================================
+    // 7. SUNUCU DOĞRULAMALI KAYIT VE GERİ ALMA (ROLLBACK)
+    // =========================================================================
     async function saveRecipeNoteChanges() {
       const rec = state.tarifler.find(r => Number(r.ID) === Number(state.activeRecipeId));
       if (!rec) return;
 
+      const prevPuan = rec["Puan (1-5)"];
+      const prevNot = rec["Kişisel Not"];
       const noteVal = document.getElementById("modalPersonalNote").value.trim();
+
       rec["Puan (1-5)"] = state.modalRating;
       rec["Kişisel Not"] = noteVal;
-
-      saveLocalCache();
       renderAll();
-      showToast("Kaydediliyor...");
 
       const res = await postToBackend({
-        action: "updateRecipeNote",
-        id: rec.ID,
-        puan: state.modalRating,
-        kisiselNot: noteVal
+        action: "updateRecipeNote", id: rec.ID, puan: state.modalRating, kisiselNot: noteVal
       });
-      if (res.status === "success") showToast("Google Sheets'e işlendi ✓");
+
+      if (res.status === "success") {
+        saveLocalCache();
+        showToast("Google Sheets'e kaydedildi ✓");
+      } else {
+        rec["Puan (1-5)"] = prevPuan;
+        rec["Kişisel Not"] = prevNot;
+        state.modalRating = Number(prevPuan || 5);
+        document.getElementById("modalPersonalNote").value = prevNot || "";
+        renderModalStars();
+        renderAll();
+        showToast("Hata: " + (res.message || "Kayıt başarısız, geri alındı."));
+      }
     }
 
     async function changeInventoryStatus(id, newStatus) {
       const item = state.envanter.find(i => Number(i.ID) === Number(id));
       if (!item) return;
 
+      const prevStatus = item.Durum;
+      const prevDate = item["Son Güncelleme"];
+
       item.Durum = newStatus;
       item["Son Güncelleme"] = new Date().toISOString().slice(0, 10);
-      saveLocalCache();
       renderAll();
 
-      const res = await postToBackend({
-        action: "updateInventoryStatus",
-        id: id,
-        durum: newStatus
-      });
-      if (res.status === "success") showToast(`${item["Malzeme Adı"]} → ${newStatus}`);
+      const res = await postToBackend({ action: "updateInventoryStatus", id: id, durum: newStatus });
+
+      if (res.status === "success") {
+        saveLocalCache();
+        showToast(`${item["Malzeme Adı"]} → ${newStatus}`);
+      } else {
+        item.Durum = prevStatus;
+        item["Son Güncelleme"] = prevDate;
+        renderAll();
+        showToast("Hata: " + (res.message || "Güncellenemedi, geri alındı."));
+      }
     }
 
     async function submitNewInventoryItem() {
       const name = document.getElementById("newItemName").value.trim();
       const cat = document.getElementById("newItemCategory").value;
       const note = document.getElementById("newItemNote").value.trim();
+      if (!name) return showToast("Lütfen ürün adı girin.");
 
-      if (!name) {
-        showToast("Lütfen ürün adı girin.");
-        return;
-      }
-
+      const defaultStatus = ["Baz İçki", "Likör", "Şarap"].includes(cat) ? "Tam" : "Var";
       const tempId = state.envanter.length > 0 ? Math.max(...state.envanter.map(i => Number(i.ID) || 0)) + 1 : 1;
-      const newItem = {
-        ID: tempId,
-        Kategori: cat,
-        "Malzeme Adı": name,
-        "Tür / Not": note,
-        Durum: "Dolu",
-        "Son Güncelleme": new Date().toISOString().slice(0, 10)
-      };
+      const newItem = { ID: tempId, Kategori: cat, "Malzeme Adı": name, "Tür / Not": note, Durum: defaultStatus, "Son Güncelleme": new Date().toISOString().slice(0, 10) };
 
       state.envanter.push(newItem);
-      saveLocalCache();
       renderAll();
 
-      document.getElementById("newItemName").value = "";
-      document.getElementById("newItemNote").value = "";
-      showToast("Envantere ekleniyor...");
+      const res = await postToBackend({ action: "addInventoryItem", kategori: cat, malzemeAdi: name, turNot: note, durum: defaultStatus });
 
-      const res = await postToBackend({
-        action: "addInventoryItem",
-        kategori: cat,
-        malzemeAdi: name,
-        turNot: note,
-        durum: "Dolu"
-      });
       if (res.status === "success") {
         if (res.id) newItem.ID = res.id;
         saveLocalCache();
-        showToast("Yeni malzeme Google Sheets'e kaydedildi ✓");
+        renderAll();
+        document.getElementById("newItemName").value = "";
+        document.getElementById("newItemNote").value = "";
+        showToast("Yeni malzeme kaydedildi ✓");
+      } else {
+        state.envanter = state.envanter.filter(i => i !== newItem);
+        renderAll();
+        showToast("Hata: " + (res.message || "Eklenemedi, geri alındı."));
       }
     }
 
-    function openAddRecipeModal() {
-      document.getElementById("addRecipeModal").classList.remove("hidden");
-    }
-    function closeAddRecipeModal() {
-      document.getElementById("addRecipeModal").classList.add("hidden");
-    }
+    function openAddRecipeModal() { document.getElementById("addRecipeModal").classList.remove("hidden"); }
+    function closeAddRecipeModal() { document.getElementById("addRecipeModal").classList.add("hidden"); }
 
     async function submitNewRecipe() {
       const name = document.getElementById("recName").value.trim();
@@ -998,58 +1109,40 @@
       const steps = document.getElementById("recSteps").value.trim();
       const garnish = document.getElementById("recGarnish").value.trim();
       const critical = document.getElementById("recCritical").value.trim();
-
-      if (!name || !ingredients) {
-        showToast("Kokteyl adı ve malzemeler zorunludur.");
-        return;
-      }
+      if (!name || !ingredients) return showToast("Kokteyl adı ve malzemeler zorunludur.");
 
       const tempId = state.tarifler.length > 0 ? Math.max(...state.tarifler.map(r => Number(r.ID) || 0)) + 1 : 1;
       const newRec = {
-        ID: tempId,
-        "Kokteyl Adı": name,
-        "Ana İçki": spirit,
-        "Tadım Profili": flavor || "Dengeli",
-        "Bardak & Buz": glass || "Rocks bardağı",
-        "Malzemeler (1x)": ingredients,
-        "Zorunlu Malzeme Anahtarları": keys,
-        "Hazırlanışı": steps,
-        "Garnitür": garnish,
-        "Kritik Not": critical,
-        "Puan (1-5)": 5,
-        "Kişisel Not": ""
+        ID: tempId, "Kokteyl Adı": name, "Ana İçki": spirit, "Tadım Profili": flavor || "Dengeli",
+        "Bardak & Buz": glass || "Rocks bardağı", "Malzemeler (1x)": ingredients, "Zorunlu Malzeme Anahtarları": keys,
+        "Hazırlanışı": steps, "Garnitür": garnish, "Kritik Not": critical, "Puan (1-5)": 5, "Kişisel Not": "",
+        "Görsel": `img/${tempId}.jpg`
       };
 
       state.tarifler.push(newRec);
-      saveLocalCache();
       renderAll();
-      closeAddRecipeModal();
-      showToast("Tarif kaydediliyor...");
 
       const res = await postToBackend({
-        action: "addRecipe",
-        kokteylAdi: name,
-        anaIcki: spirit,
-        tadimProfili: flavor,
-        bardakBuz: glass,
-        malzemeler: ingredients,
-        zorunluAnahtarlar: keys,
-        hazirlanisi: steps,
-        garnitur: garnish,
-        kritikNot: critical,
-        puan: 5,
-        kisiselNot: ""
+        action: "addRecipe", kokteylAdi: name, anaIcki: spirit, tadimProfili: flavor,
+        bardakBuz: glass, malzemeler: ingredients, zorunluAnahtarlar: keys,
+        hazirlanisi: steps, garnitur: garnish, kritikNot: critical, puan: 5, kisiselNot: ""
       });
 
       if (res.status === "success") {
-        if (res.id) newRec.ID = res.id;
+        if (res.id) { newRec.ID = res.id; newRec["Görsel"] = `img/${res.id}.jpg`; }
         saveLocalCache();
-        showToast("Yeni tarif Google Sheets'e kaydedildi ✓");
+        renderAll();
+        closeAddRecipeModal();
+        showToast("Yeni tarif kaydedildi ✓");
+      } else {
+        state.tarifler = state.tarifler.filter(r => r !== newRec);
+        renderAll();
+        showToast("Hata: " + (res.message || "Tarif eklenemedi, geri alındı."));
       }
     }
 
     // =========================================================================
-    // 7. YÖNETİCİ PIN, SEKME GEÇİŞİ, YEDEKLEME VE PANO
+    // 8. SUNUCU TARAFLI PIN DOĞRULAMA
     // =========================================================================
     function handleAdminToggle() {
       if (state.adminPin) {
@@ -1057,50 +1150,72 @@
         sessionStorage.removeItem("bar_admin_pin");
         updateAdminUI();
         renderAll();
-        showToast("Misafir moduna geçildi.");
+        syncWithBackend(false);
+        showToast("Düzenleme kilidi kapatıldı.");
       } else {
         document.getElementById("pinInputField").value = "";
+        const errEl = document.getElementById("pinErrorMsg");
+        errEl.textContent = "PIN sunucuda doğrulanır.";
+        errEl.className = "text-xs text-gray-400 mt-1";
         document.getElementById("pinModal").classList.remove("hidden");
         setTimeout(() => document.getElementById("pinInputField").focus(), 100);
       }
     }
 
-    function closePinModal() {
-      document.getElementById("pinModal").classList.add("hidden");
-    }
+    function closePinModal() { document.getElementById("pinModal").classList.add("hidden"); }
 
-    function confirmAdminPin() {
+    async function confirmAdminPin() {
       const val = document.getElementById("pinInputField").value.trim();
+      const btn = document.getElementById("pinConfirmBtn");
+      const errEl = document.getElementById("pinErrorMsg");
       if (!val) return;
-      state.adminPin = val;
-      sessionStorage.setItem("bar_admin_pin", val);
-      closePinModal();
-      updateAdminUI();
-      renderAll();
-      showToast("Yönetici kilidi açıldı.");
+
+      btn.disabled = true;
+      btn.textContent = "...";
+      try {
+        const res = await fetch(state.apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "verifyPin", pin: val })
+        });
+        const data = await res.json();
+        if (data.status === "success") {
+          state.adminPin = val;
+          sessionStorage.setItem("bar_admin_pin", val);
+          closePinModal();
+          updateAdminUI();
+          await syncWithBackend(false);
+          showToast("Yönetici kilidi açıldı ✓");
+        } else {
+          errEl.textContent = data.message || "PIN yanlış.";
+          errEl.className = "text-xs text-rose-400 mt-1 font-medium";
+          document.getElementById("pinInputField").value = "";
+        }
+      } catch {
+        errEl.textContent = "Sunucuya ulaşılamadı.";
+        errEl.className = "text-xs text-rose-400 mt-1 font-medium";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Doğrula";
+      }
     }
 
     function updateAdminUI() {
       const isAdmin = Boolean(state.adminPin);
-      const badge = document.getElementById("adminBadgeText");
       const btn = document.getElementById("adminToggleBtn");
       const settingsBadge = document.getElementById("settingsRoleBadge");
       const settingsBtn = document.getElementById("settingsAuthBtn");
 
-      document.querySelectorAll(".admin-only").forEach(el => {
-        el.classList.toggle("hidden", !isAdmin);
-      });
+      document.querySelectorAll(".admin-only").forEach(el => el.classList.toggle("hidden", !isAdmin));
 
       if (isAdmin) {
-        badge.textContent = "Yönetici";
-        btn.className = "flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition active:scale-95 bg-amber-500/20 border-amber-500/40 text-amber-300";
+        btn.className = "bartender-only p-2 rounded-xl text-xs font-semibold border transition active:scale-95 bg-amber-500/20 border-amber-500/40 text-amber-300" + (state.viewMode === "bartender" ? "" : " hidden");
         settingsBadge.textContent = "Yönetici Aktif";
         settingsBadge.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/20 text-amber-300";
-        settingsBtn.textContent = "Kilitle (Misafir Moduna Dön)";
+        settingsBtn.textContent = "Kilitle";
       } else {
-        badge.textContent = "Misafir";
-        btn.className = "flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition active:scale-95 bg-charcoal border-white/10 text-gray-300";
-        settingsBadge.textContent = "Misafir Modu";
+        btn.className = "bartender-only p-2 rounded-xl text-xs font-semibold border transition active:scale-95 bg-charcoal border-white/10 text-gray-300" + (state.viewMode === "bartender" ? "" : " hidden");
+        settingsBadge.textContent = "Salt Okunur";
         settingsBadge.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 text-gray-300";
         settingsBtn.textContent = "Yönetici Kilidini Aç (PIN Gir)";
       }
@@ -1120,18 +1235,18 @@
 
     function saveApiUrl() {
       const url = document.getElementById("apiUrlInput").value.trim();
-      if (!url) return;
+      if (!url.startsWith("https://script.google.com/")) {
+        return showToast("Geçerli bir Apps Script URL'si girin.");
+      }
       state.apiUrl = url;
       localStorage.setItem("bar_api_url", url);
       syncWithBackend(true);
     }
 
     function copyShoppingList() {
-      const items = state.envanter.filter(i => i.Durum === "Bitti" || i.Durum === "Azaldı");
-      if (items.length === 0) {
-        showToast("Alışveriş listesi boş.");
-        return;
-      }
+      const lowStatuses = ["Yok", "Bitti", "Az Kaldı", "Çeyrek", "Azaldı"];
+      const items = state.envanter.filter(i => lowStatuses.includes(String(i.Durum || "").trim()));
+      if (items.length === 0) return showToast("Alışveriş listesi boş.");
       const text = "Ev Barı Alışveriş Listesi:\n" + items.map(i => `- ${i["Malzeme Adı"]} (${i.Durum})`).join("\n");
       const tempArea = document.createElement("textarea");
       tempArea.value = text;
@@ -1139,16 +1254,11 @@
       tempArea.select();
       document.execCommand("copy");
       document.body.removeChild(tempArea);
-      showToast("Alışveriş listesi panoya kopyalandı ✓");
+      showToast("Alışveriş listesi kopyalandı ✓");
     }
 
     function exportBackupJSON() {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        envanter: state.envanter,
-        tarifler: state.tarifler
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), envanter: state.envanter, tarifler: state.tarifler }, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -1171,12 +1281,8 @@
             saveLocalCache();
             renderAll();
             showToast("Yedek başarıyla yüklendi ✓");
-          } else {
-            showToast("Geçersiz yedek dosyası.");
-          }
-        } catch (err) {
-          showToast("Dosya okunamadı.");
-        }
+          } else showToast("Geçersiz yedek dosyası.");
+        } catch { showToast("Dosya okunamadı."); }
       };
       reader.readAsText(file);
     }
